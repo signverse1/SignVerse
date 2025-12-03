@@ -1,0 +1,473 @@
+body{
+  font-family: Georgia, 'Times New Roman', Times, serif; 
+  background-color: #fcfcff; 
+  margin: 0; 
+  padding-top: 80px;
+} 
+
+h1, h2, h3, p, label { 
+  margin: 0; 
+  font-style: oblique;
+}
+
+.inicio, .indice, .interpretador, .juego { 
+  width: 100%; 
+  max-width: 1200px; 
+  margin: 40px auto; 
+  padding: 40px; 
+  border-radius: 40px; 
+  background-color: #1b1b33; 
+  box-sizing: border-box; 
+  text-align: center; 
+  gap:20px;
+}
+
+/* ---------------- Burbujita animada en inicio ---------------- */
+
+.burbuja-inicio {
+  max-width: 260px;
+  background: #ffffff;
+  padding: 14px 20px;
+  border-radius: 20px;
+  margin: 10px auto 0;
+  font-size: 15.5px;
+  text-align: center;
+  color: #1b1b33;
+  border: 2px solid #1b1b33;
+
+  position: relative;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: burbujaFade 0.8s ease forwards;
+}
+
+@keyframes burbujaFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* piquito de la burbuja */
+.burbuja-inicio::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid #ffffff;
+  filter: drop-shadow(0 0 4px rgba(0,0,0,0.25));
+}
+
+/* ---- MAScOTA DEL INICIO ---- */
+
+.inicio .titulo img {
+    width: 150px;        /* tamaño ideal */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.titulo, .contenido, .contenido2, .contenido3 {
+   width: 100%; 
+   max-width: 900px; 
+   margin: 0 auto; 
+   background-color: #faf9fd; 
+   padding: 30px; 
+   border-radius: 40px; 
+   box-sizing: border-box; 
+   text-align: center; 
+}
+
+h1 { 
+  font-style: italic; 
+  color: #0c0c0c; 
+  font-size: 60px; 
+}
+
+h2 { 
+  font-size: 30px; 
+  color: #353638; 
+  font-style: oblique;
+ }
+
+h3 {
+  font-size: 20px; 
+  color: #323136; 
+  font-style: oblique;
+ }
+
+p { 
+  font-size: 22px; 
+  color: #0a0a0a; 
+  font-style: italic;
+ }
+
+label { 
+  font-size: 25px; 
+  font-style: oblique; 
+  color: #070707; 
+}
+
+button { 
+  padding: 12px 20px; 
+  border-radius: 25px; 
+  border: 5px dashed #080808; 
+  background-color: #34345a; 
+  color: white; 
+  cursor: pointer; 
+  font-style: italic; 
+}
+
+button:hover { 
+  background-color: #1b1b33; 
+}
+
+input { 
+  width: 70%; 
+  padding: 12px; 
+  border-radius: 20px; 
+  border: 3px solid #0f0f0f; 
+  background-color: #fdf9f9; 
+  outline: 3px solid #1b1b33; 
+  font-style: italic; 
+}
+
+.header { 
+  background-color: #1b1b33; 
+  height: 70px; 
+  width: 100%; 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  display: flex; 
+  justify-content: space-around; 
+  align-items: center; 
+  padding: 0 20px; 
+  z-index: 999; 
+}
+
+.logo { 
+  color: white; 
+  font-size: 24px; 
+  font-style: italic; 
+}
+
+.navmenu {
+   list-style: none; 
+   display: flex; 
+   gap: 40px; 
+   padding: 0; 
+  }
+
+.navBtn { 
+  background: none; 
+  color: white;
+  font-size: 18px;
+  border: none;
+  cursor: pointer; 
+  padding: 8px 12px; 
+  font-style: italic;
+}
+
+.navBtn:hover {
+   color: #a6a6ff; 
+  }
+
+.hamburger { 
+  display: none; 
+  background: none; 
+  color: white; 
+  font-size: 30px; 
+  border: none; 
+  cursor: pointer; 
+}
+
+/* Barra y mascota */
+.game-ui {
+  position: sticky;
+  top:70px;
+  z-index: 9000;
+  background: #f8f8ff;
+  padding: 20px 0;
+}
+
+.barra-progreso {
+  position: relative;
+  width: 90%;
+  max-width: 720px;
+  height: 90px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg,#f1f1ff,#ffffff);
+  border-radius: 28px;
+  border: 2px solid #1b1b33;
+  overflow: hidden;
+  display:flex;
+  align-items:center;
+  padding: 6px 12px;
+}
+
+.barra-llenado {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg,#1b1b33,#9a9add);
+  transition: width 600ms ease;
+  border-radius: 28px;
+  z-index: 0;
+}
+
+.mascota {
+  height: 130px;
+  width: auto;
+  object-fit: contain;
+  position:relative;
+  z-index: 3;
+}
+
+/* Burbuja */
+.burbuja-mensaje {
+  background: #fff;
+  border: 2px solid #e0e4ff;
+  border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  max-width: 380px;
+}
+.texto-burbuja {
+  margin: 0;
+  font-weight: 600;
+  color: #2e3c7d;
+  text-align: center;
+}
+
+.pregunta1, .pregunta2, .pregunta3, .pregunta4, .pregunta5, .pregunta6, .pregunta7, .pregunta8, .pregunta9, .pregunta10, .pregunta11, .pregunta12, .pregunta13, .pregunta14, .pregunta15, .pregunta16, .pregunta17, .pregunta18, .pregunta19, .pregunta20, .pregunta21, .pregunta22, .pregunta23, .pregunta24, .pregunta25, .pregunta26, .pregunta27, .pregunta28, .pregunta29,.pregunta30,.pregunta31,.pregunta32,.pregunta33,.pregunta34,.pregunta35,.pregunta36,.pregunta37,.pregunta38,.pregunta39,.pregunta40,.pregunta41,.pregunta42,.pregunta43,.pregunta44,.pregunta45,.pregunta46,.pregunta47,.pregunta48,.pregunta49,.pregunta50{ 
+  border: 4px dashed #1b1b33; 
+  padding: 20px; 
+  margin-bottom: 40px; 
+  border-radius: 25px;
+  flex-direction: column; 
+  gap:15px;
+}
+
+#img1, #img2, #img3, #img4, #img5, #img6, #img7, #img8, #img9, #img10, #img11, #img12, #img13, #img14 {
+  width: 200px;
+}
+
+.opciones1, .opciones2, .opciones3, .opciones4, .opciones5, .opciones6, .opciones7, .opciones8, .opciones9, .opciones10, .opciones11, .opciones12, .opciones13, .opciones14, .opciones15, .opciones16, .opciones17, .opciones18, .opciones19, .opciones20, .opciones21, .opciones22, .opciones23, .opciones24, .opciones25, .opciones26, .opciones27, .opciones28,.opciones29,.opciones30,.opciones31,.opciones32,.opciones33,.opciones34,.opciones35,.opciones36,.opciones37,.opciones38,.opciones39,.opciones40,.opciones41,.opciones42,.opciones43,.opciones44,.opciones45,.opciones46,.opciones47,.opciones48,.opciones49,.opciones50 { 
+  display: flex; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+  gap: 20px; 
+  padding-top: 20px; 
+}
+
+.juego img { 
+  width: 120px; 
+  border-radius: 15px;
+}
+
+@media (max-width: 768px) {
+
+.hamburger { 
+  display: block; 
+}
+
+.nav { 
+  position: absolute; 
+  top: 70px; 
+  left: 0; 
+  width: 100%; 
+  background-color: #1b1b33; 
+  height: 0; 
+  overflow: hidden; 
+  transition: 0.3s; 
+}
+
+.nav.nav-open {
+   height: 200px; 
+  }
+
+.navmenu {
+  flex-direction: column; 
+  text-align: center; 
+  gap: 15px; 
+  padding-top: 15px; 
+}
+
+h1 { 
+  font-size: 40px; 
+}
+
+h2 { 
+  font-size: 22px; 
+}
+
+p, label { 
+  font-size: 18px; 
+}
+
+button { 
+  width: 90%; 
+}
+
+input { 
+  width: 90%; 
+}
+
+.juego img { 
+  width: 80px; 
+} 
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.10);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.resultadoLetras{
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap:10px;
+  justify-content: center;
+  background-color:#faf9fd;
+  border: 8px solid #1b1b33;                         
+  border-radius: 30px;
+  border-style: dashed;
+  
+}
+
+.resultadoLetras p{
+  width: 100%;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.resultadoLetras img{
+  width: 100px;
+  animation: aparecer 0.5s ease;
+}
+
+.pantalla-final {
+    margin-top: 40px;
+    padding: 20px;
+    background: #f5f7ff;
+    border-radius: 14px;
+    text-align: center;
+    border: 2px solid #c8cae6ff;
+    animation: fadeIn .8s ease;
+}
+
+.final-titulo {
+    font-size: 28px;
+    color: #2e3c7dff;
+    margin-bottom: 10px;
+}
+
+.final-texto {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.estrellas-final {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.btn-reintentar {
+    padding: 10px 18px;
+    border: none;
+    background: #2e3c7dff;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-reintentar:hover {
+    background: #454fa8;
+}
+
+.fade {
+    animation: fadeIn .6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- MASCOTA DEL MENÚ (ÍNDICE) ----------- */
+
+.mascota-menu-container {
+    margin-top: 25px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.mascota-menu {
+    width: 140px;      /* AJUSTA AQUÍ EL TAMAÑO */
+    height: auto;
+    image-rendering: auto;
+    transition: transform 0.3s ease;
+}
+
+/* Burbuja arriba de la mascota */
+.burbuja-menu {
+    position: absolute;
+    top: -35px; /* sube la burbuja */
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 7px 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.burbuja-menu p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2e3c7d;
+    text-align: center;
+}
+
+.progreso-juego {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 15px;
+    position: fixed;
+    top:80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9500;
+    width: auto;
+}
+
+#textoProgreso {
+    background: #e6e8ff;
+    color: #2e3c7d;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}

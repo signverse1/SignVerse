@@ -1,0 +1,1555 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignVerse!</title>
+    <link rel="stylesheet" href="src/css/estilos.css">
+  </head>
+  
+<body>
+    <!-- INICIO -->
+    <div class="inicio">
+      <div class="titulo">
+        <h1>¡SIGNVERSE!</h1>
+        <br>
+        <h2>Aprende lenguaje de señas!</h2>
+        <br>
+        <h3>Bienvenid@ a SignVerse</h3>
+        <br>
+        <h4>El lenguaje de señas es una forma de comunicación visual que usa las manos y el cuerpo para expresar ideas y palabras. Aquí aprenderás el lenguaje de señas mexicano de una manera divertida y sencilla.</h4>
+        <br>
+        <div class="burbuja-inicio">
+          <p id="textoBurbujaInicio">¡Hola! Soy tu amigo Signy. Estoy aquí para ayudarte a aprender el lenguaje de señas mexicano. ¡Vamos a divertirnos juntos mientras aprendemos!</p>
+        </div>
+
+        <img class="mascota-inicio" src="src/img/mascota/mascota.png">
+        <br>
+        <button type="button" id="irIndice">Ir al índice</button>
+      </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <div class="barra1">
+     <header class="header">
+      <h1 class="logo">SignVerse</h1>
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <nav class="nav" id="navMenu">
+     <ul class="navmenu">
+        <li><button class="navBtn" id="nav_inicio">Inicio</button></li>
+        <li><button class="navBtn" id="nav_indice">Índice</button></li>
+        <li><button class="navBtn" id="nav_interpretador">Interpretador</button></li>
+        <li><button class="navBtn" id="nav_juego">Juego</button></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<!-- ÍNDICE -->
+<div class="indice">
+  <div class="contenido">
+    <h1 id="bienvenido">¡Bienvenido!</h1>
+
+    <form action="/formulario" method="get">
+      <label for="nombre">Por favor ingresa tu nombre</label><br><br>
+      <input id="nombre" type="text" placeholder="Nombre">
+    </form><br>
+
+    <button id="enviar" onclick="guardarNombre()">Enviar</button><br><br>
+    <button id="borrar" onclick="borrarNombre()">Borrar nombre</button><br><br>
+
+    <p id="saludo"></p><br><br>
+
+    <p>¿Qué te gustaría hacer ahora?</p><br>
+
+    <button id="interpretador">Interpretador</button>
+    <button id="juegodeaprendizaje">Juego De Aprendizaje</button>
+
+    <div class="mascota-menu-container">
+    <img src="src/img/mascota/mascota.png" class="mascota-menu" alt="Mascota">
+    <div class="burbuja-menu">
+        <p>¡Hola! ¿Qué quieres hacer hoy? </p>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTERPRETADOR -->
+<div class="interpretador">
+  <div class="contenido2">
+    <h1>Interpretador lenguaje de señas mexicano</h1><br>
+    <label id="ingresar" for="interpretador">Ingresa una palabra o frase y descubre cómo interpretarlo al lenguaje de señas</label><br><br><br>
+
+    <input id="ingresarTexto" type="text" placeholder="Ingresar texto..">
+    <button id="interpretar" onclick="interpretar()">Interpretar</button><br><br>
+
+    <button id="limpiar" onclick="limpiar()">Limpiar</button>
+    <button id="regresarmenu" onclick="regresarmenu()">Regresar al menú</button><br>
+
+    <div id="resultadoLetras" class="resultadoLetras">
+      <img>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div class="juego">
+  <div class="contenido3">
+
+<div class="progreso-juego">
+  <p id="textoProgreso">Preguntas correctas: 0 / 0</p>
+</div>
+
+    <!-- --- BARRA DE PROGRESO + MASCOTA (Paso 1) --- -->
+<div class="game-ui">
+  <div class="barra-progreso" aria-hidden="true">
+    <div class="barra-llenado" style="width:0%"></div>
+    <img class="mascota" src="src/img/mascota/mascota-idle.png" alt="mascota">
+  </div>
+
+  <div class="burbuja-mensaje" aria-live="polite" style="display:none">
+    <p class="texto-burbuja"></p>
+  </div>
+</div>
+
+    <h1 id="titulo1">Juego de aprendizaje lenguaje de señas</h1>
+    <p id="instrucciones">Selecciona la respuesta correcta según la seña o palabra mostrada</p><br><br>
+
+    <div class="preguntas">
+      <section id="nivel1">
+
+      
+      <div class="pregunta1">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/a.png" alt="a" id="img1">
+        <div class="opciones1">
+          <button onclick="opc1()">D</button>
+          <button onclick="opc2()">G</button>
+          <button class="opc-correct" onclick="opc3()">A</button>
+        </div>
+      </div>
+
+      <div class="pregunta2">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/b.png" alt="b" id="img2">
+        <div class="opciones2">
+          <button onclick="opc4()">Z</button>
+          <button class="opc-correct" onclick="opc5()">B</button>
+          <button onclick="opc6()">X</button>
+        </div>
+      </div>
+
+      <!-- TODAS LAS PREGUNTAS COMPLETAS -->
+
+      <div class="pregunta3">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>C</p>
+        <div class="opciones4">
+          <button><img src="src/img/letras/h.png" alt="h"></button>
+          <button><img src="src/img/letras/l.png" alt="l"></button>
+          <button class="opc-correct"><img src="src/img/letras/c.png" alt="c"></button>
+        </div>
+      </div>
+
+      <div class="pregunta4">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/d.png" alt="d" id="img3">
+        <div class="opciones3">
+          <button onclick="opc10()">Z</button>
+          <button onclick="opc11()">Q</button>
+          <button class="opc-correct" onclick="opc12()">D</button>
+        </div>
+      </div>
+
+      <div class="pregunta5">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>E</p>
+        <div class="opciones5">
+          <button><img src="src/img/letras/f.png" alt="f"></button>
+          <button class="opc-correct"><img src="src/img/letras/e.png" alt="e"></button>
+          <button><img src="src/img/letras/g.png" alt="g"></button>
+        </div>
+      </div>
+
+      <div class="pregunta6">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/f.png" alt="f" id="img4">
+        <div class="opciones6">
+          <button onclick="opc16()">H</button>
+          <button class="opc-correct" onclick="opc17()">F</button>
+          <button onclick="opc18()">J</button>
+        </div>
+      </div>
+
+      <div class="pregunta7">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>G</p>
+        <div class="opciones7">
+          <button class="opc-correct"><img src="src/img/letras/g.png" alt="g"></button>
+          <button><img src="src/img/letras/k.png" alt="k"></button>
+          <button><img src="src/img/letras/m.png" alt="m"></button>
+        </div>
+      </div>
+
+      <div class="pregunta8">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/h.png" alt="h" id="img5">
+        <div class="opciones8">
+          <button class="opc-correct" onclick="opc22()">H</button>
+          <button onclick="opc23()">K</button>
+          <button onclick="opc24()">N</button>
+        </div>
+      </div>
+
+      <div class="pregunta9">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>I</p>
+        <div class="opciones9">
+          <button class="opc-correct"><img src="src/img/letras/i.png" alt="i"></button>
+          <button><img src="src/img/letras/o.png" alt="o"></button>
+          <button><img src="src/img/letras/p.png" alt="p"></button>
+        </div>
+      </div>
+
+      <div class="pregunta10">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/j.png" alt="j" id="img6">
+        <div class="opciones10">
+          <button class="opc-correct" onclick="opc28()">J</button>
+          <button onclick="opc29()">L</button>
+          <button onclick="opc30()">Q</button>
+        </div>
+      </div>
+
+      <div class="pregunta11">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>K</p>
+        <div class="opciones11">
+          <button class="opc-correct"><img src="src/img/letras/k.png" alt="k"></button>
+          <button><img src="src/img/letras/r.png" alt="r"></button>
+          <button><img src="src/img/letras/s.png" alt="s"></button>
+        </div>
+      </div>
+
+      <div class="pregunta12">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/l.png" alt="l" id="img7">
+        <div class="opciones12">
+          <button class="opc-correct" onclick="opc34()">L</button>
+          <button onclick="opc35()">M</button>
+          <button onclick="opc36()">T</button>
+        </div>
+      </div>
+
+      <div class="pregunta13">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>M</p>
+        <div class="opciones13">
+          <button class="opc-correct"><img src="src/img/letras/m.png" alt="m"></button>
+          <button><img src="src/img/letras/u.png" alt="u"></button>
+          <button><img src="src/img/letras/v.png" alt="v"></button>
+        </div>
+      </div>
+
+      <div class="pregunta14">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/n.png" alt="n" id="img8">
+        <div class="opciones14">
+          <button class="opc-correct" onclick="opc40()">N</button>
+          <button onclick="opc41()">O</button>
+          <button onclick="opc42()">W</button>
+        </div>
+      </div>
+
+      <div class="pregunta15">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>O</p>
+        <div class="opciones15">
+          <button class="opc-correct"><img src="src/img/letras/o.png" alt="o"></button>
+          <button><img src="src/img/letras/x.png" alt="x"></button>
+          <button><img src="src/img/letras/y.png" alt="y"></button>
+        </div>
+      </div>
+
+      <div class="pregunta16">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/p.png" alt="p" id="img9">
+        <div class="opciones16">
+          <button class="opc-correct" onclick="opc46()">P</button>
+          <button onclick="opc47()">Q</button>
+          <button onclick="opc48()">Z</button>
+        </div>
+      </div>
+
+      <div class="pregunta17">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>Q</p>
+        <div class="opciones17">
+          <button class="opc-correct"><img src="src/img/letras/q.png" alt="q"></button>
+          <button><img src="src/img/letras/z.png" alt="z"></button>
+          <button><img src="src/img/letras/a.png" alt="a"></button>
+        </div>
+      </div>
+
+      <div class="pregunta18">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/r.png" alt="r" id="img10">
+        <div class="opciones18">
+          <button class="opc-correct" onclick="opc52()">R</button>
+          <button onclick="opc53()">S</button>
+          <button onclick="opc54()">A</button>
+        </div>
+      </div>
+
+      <div class="pregunta19">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>S</p>
+        <div class="opciones19">
+          <button class="opc-correct"><img src="src/img/letras/s.png" alt="s"></button>
+          <button><img src="src/img/letras/b.png" alt="b"></button>
+          <button><img src="src/img/letras/c.png" alt="c"></button>
+        </div>
+      </div>
+
+      <div class="pregunta20">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/t.png" alt="t" id="img11">
+        <div class="opciones20">
+          <button class="opc-correct" onclick="opc58()">T</button>
+          <button onclick="opc59()">U</button>
+          <button onclick="opc60()">V</button>
+        </div>
+      </div>
+
+      <div class="pregunta21">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>U</p>
+        <div class="opciones21">
+          <button class="opc-correct"><img src="src/img/letras/u.png" alt="u"></button>
+          <button><img src="src/img/letras/d.png" alt="d"></button>
+          <button><img src="src/img/letras/e.png" alt="e"></button>
+        </div>
+      </div>
+
+      <div class="pregunta22">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/v.png" alt="v" id="img12">
+        <div class="opciones22">
+          <button class="opc-correct" onclick="opc64()">V</button>
+          <button onclick="opc65()">W</button>
+          <button onclick="opc66()">X</button>
+      </div>
+    </div>
+
+      <div class="pregunta23">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>W</p>
+        <div class="opciones23">
+          <button class="opc-correct"><img src="src/img/letras/w.png" alt="w"></button>
+          <button><img src="src/img/letras/f.png" alt="f"></button>
+          <button><img src="src/img/letras/g.png" alt="g"></button>
+        </div>
+      </div>
+
+      <div class="pregunta24">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/x.png" alt="x" id="img13">
+        <div class="opciones24">
+          <button class="opc-correct" onclick="opc70()">X</button>
+          <button onclick="opc71()">Y</button>
+          <button onclick="opc72()">Z</button>
+       </div>
+     </div>
+
+      <div class="pregunta25">
+        <h2>¿Con qué seña se representa esta letra?</h2>
+        <p>Y</p>
+        <div class="opciones25">
+          <button class="opc-correct"><img src="src/img/letras/y.png" alt="y"></button>
+          <button><img src="src/img/letras/h.png" alt="h"></button>
+          <button><img src="src/img/letras/i.png" alt="i"></button>
+        </div>
+      </div>
+
+      <div class="pregunta26">
+        <h2>¿Qué letra es esta?</h2>
+        <img src="src/img/letras/z.png" alt="z" id="img14">
+        <div class="opciones26">
+          <button class="opc-correct" onclick="opc76()">Z</button>
+          <button onclick="opc77()">A</button>
+          <button onclick="opc78()">B</button>
+        </div>
+      </div>
+      </section>
+
+      <section id="nivel2">
+
+      <h1>Bienvenido al nivel medio</h1>
+      <div class="pregunta27">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/a.png" alt="amor" id="img15">
+        <img src="src/img/letras/m.png" alt="amor" id="img16">
+        <img src="src/img/letras/o.png" alt="amor" id="img17">
+        <img src="src/img/letras/r.png" alt="amor" id="img18">
+        <div class="opciones27">
+          <button class="opc-correct" onclick="opc82()">Amor</button>
+          <button onclick="opc83()">Vaso</button>
+          <button onclick="opc84()">Pozo</button>
+          </div>
+          </div>
+      
+      <div class="pregunta28">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Sol</p>
+        <div class="opciones28">
+          <button class="opc-correct"><img src="src/img/letras/s.png"><img src="src/img/letras/o.png"><img src="src/img/letras/l.png"></button>
+          <button><img src="src/img/letras/l.png"><img src="src/img/letras/u.png"><img src="src/img/letras/z.png"></button>
+          <button><img src="src/img/letras/s.png"><img src="src/img/letras/a.png"><img src="src/img/letras/l.png"></button>
+        </div>
+      </div>
+
+      <div class="pregunta29">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/p.png" alt="paz" id="img19">
+        <img src="src/img/letras/a.png" alt="paz" id="img20">
+        <img src="src/img/letras/z.png" alt="paz" id="img21">
+        <div class="opciones29">
+          <button class="opc-correct" onclick="opc90()">Paz</button>
+          <button onclick="opc91()">Sal</button>
+          <button onclick="opc92()">Luz</button>
+      </div>
+      </div>
+
+      <div class="pregunta30">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Luz</p>
+        <div class="opciones30">
+          <button class="opc-correct"><img src="src/img/letras/l.png"><img src="src/img/letras/u.png"><img src="src/img/letras/z.png"></button>
+          <button><img src="src/img/letras/p.png"><img src="src/img/letras/a.png"><img src="src/img/letras/n.png"></button>
+          <button><img src="src/img/letras/s.png"><img src="src/img/letras/o.png"><img src="src/img/letras/l.png"></button>
+          </div>
+      </div>
+
+      <div class="pregunta31">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/p.png" alt="pan" id="img22">
+        <img src="src/img/letras/a.png" alt="pan" id="img23">
+        <img src="src/img/letras/n.png" alt="pan" id="img24">
+        <div class="opciones31">
+          <button class="opc-correct" onclick="opc98()">Pan</button>
+          <button onclick="opc99()">Sol</button>
+          <button onclick="opc100()">Mar</button>
+          </div>
+          </div>
+
+      <div class="pregunta32">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Mar</p>
+        <div class="opciones32">
+          <button class="opc-correct"><img src="src/img/letras/m.png"><img src="src/img/letras/a.png"><img src="src/img/letras/r.png"></button>
+          <button><img src="src/img/letras/p.png"><img src="src/img/letras/a.png"><img src="src/img/letras/n.png"></button>
+          <button><img src="src/img/letras/s.png"><img src="src/img/letras/o.png"><img src="src/img/letras/l.png"></button>
+          </div>
+          </div>
+
+      <div class="pregunta33">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/f.png" alt="flor" id="img25">
+        <img src="src/img/letras/l.png" alt="flor" id="img26">
+        <img src="src/img/letras/o.png" alt="flor" id="img27">
+        <img src="src/img/letras/r.png" alt="flor" id="img28">
+        <div class="opciones33">
+          <button class="opc-correct" onclick="opc106()">Flor</button>
+          <button onclick="opc107()">Hoja</button>
+          <button onclick="opc108()">Nube</button>
+          </div>
+      </div>
+
+      <div class="pregunta34">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Hoja</p>
+        <div class="opciones34">
+          <button class="opc-correct"><img src="src/img/letras/h.png"><img src="src/img/letras/o.png"><img src="src/img/letras/j.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/f.png"><img src="src/img/letras/l.png"><img src="src/img/letras/o.png"><img src="src/img/letras/r.png"></button>
+          <button><img src="src/img/letras/n.png"><img src="src/img/letras/u.png"><img src="src/img/letras/b.png"><img src="src/img/letras/e.png"></button>
+        </div>
+      </div>
+
+      <div class="pregunta35">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/n.png" alt="nube" id="img29">
+        <img src="src/img/letras/u.png" alt="nube" id="img30">
+        <img src="src/img/letras/b.png" alt="nube" id="img31">
+        <img src="src/img/letras/e.png" alt="nube" id="img32">
+        <div class="opciones35">
+          <button class="opc-correct" onclick="opc114()">Nube</button>
+          <button onclick="opc115()">Lluvia</button>
+          <button onclick="opc116()">Viento</button>
+          </div>
+        </div>
+
+      <div class="pregunta36">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Pato</p>
+        <div class="opciones36">
+          <button class="opc-correct"><img src="src/img/letras/p.png"><img src="src/img/letras/a.png"><img src="src/img/letras/t.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/g.png"><img src="src/img/letras/a.png"><img src="src/img/letras/t.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/m.png"><img src="src/img/letras/e.png"><img src="src/img/letras/s.png"><img src="src/img/letras/a.png"></button>
+          </div>
+      </div>
+
+      <div class="pregunta37">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/g.png" alt="gato" id="img33">
+        <img src="src/img/letras/a.png" alt="gato" id="img34">
+        <img src="src/img/letras/t.png" alt="gato" id="img35">
+        <img src="src/img/letras/o.png" alt="gato" id="img36">
+        <div class="opciones37">
+          <button onclick="opc122()">Pato</button>
+          <button class="opc-correct" onclick="opc123()">Gato</button>
+          <button onclick="opc124()">Rata</button>
+          </div>
+      </div>
+
+      <div class="pregunta38">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Rata</p>
+        <div class="opciones38">
+          <button class="opc-correct"><img src="src/img/letras/r.png"><img src="src/img/letras/a.png"><img src="src/img/letras/t.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/g.png"><img src="src/img/letras/a.png"><img src="src/img/letras/t.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/p.png"><img src="src/img/letras/a.png"><img src="src/img/letras/t.png"><img src="src/img/letras/o.png"></button>
+          </div>
+        </div>
+
+      <div class="pregunta39">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/m.png" alt="mesa" id="img37">
+        <img src="src/img/letras/e.png" alt="mesa" id="img38">
+        <img src="src/img/letras/s.png" alt="mesa" id="img39">
+        <img src="src/img/letras/a.png" alt="mesa" id="img40">
+        <div class="opciones39">
+          <button onclick="opc130()">Silla</button>
+          <button class="opc-correct" onclick="opc131()">Mesa</button>
+          <button onclick="opc132()">Cama</button>
+          </div>
+        </div>
+
+      <div class="pregunta40">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Frio</p>
+        <div class="opciones40">
+          <button class="opc-correct"><img src="src/img/letras/f.png"><img src="src/img/letras/r.png"><img src="src/img/letras/i.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/m.png"><img src="src/img/letras/e.png"><img src="src/img/letras/s.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/c.png"><img src="src/img/letras/a.png"><img src="src/img/letras/m.png"><img src="src/img/letras/a.png"></button>
+        </div>
+      </div>
+
+      <div class="pregunta41">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/h.png" alt="hoja" id="img41">
+        <img src="src/img/letras/o.png" alt="hoja" id="img42">
+        <img src="src/img/letras/j.png" alt="hoja" id="img43">
+        <img src="src/img/letras/a.png" alt="hoja" id="img44">
+        <div class="opciones41">
+          <button class="opc-correct" onclick="opc138()">Hoja</button>
+          <button onclick="opc139()">Cama</button>
+          <button onclick="opc140()">Ropa</button>
+          </div>
+      </div>
+
+      <div class="pregunta42">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Ropa</p>
+        <div class="opciones42">
+          <button class="opc-correct"><img src="src/img/letras/r.png"><img src="src/img/letras/o.png"><img src="src/img/letras/p.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/h.png"><img src="src/img/letras/o.png"><img src="src/img/letras/j.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/f.png"><img src="src/img/letras/r.png"><img src="src/img/letras/i.png"><img src="src/img/letras/o.png"></button>
+        </div>
+      </div>
+
+      <div class="pregunta43">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/f.png" alt="foca" id="img45">
+        <img src="src/img/letras/o.png" alt="foca" id="img46">
+        <img src="src/img/letras/c.png" alt="foca" id="img47">
+        <img src="src/img/letras/a.png" alt="foca" id="img48">
+        <div class="opciones43">
+          <button class="opc-correct" onclick="opc146()">Foca</button>
+          <button onclick="opc147()">Rata</button>
+          <button onclick="opc148()">Pato</button>
+          </div>
+      </div>
+
+      <div class="pregunta44">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Roca</p>
+        <div class="opciones44">
+          <button class="opc-correct"><img src="src/img/letras/r.png"><img src="src/img/letras/o.png"><img src="src/img/letras/c.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/r.png"><img src="src/img/letras/a.png"><img src="src/img/letras/t.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/g.png"><img src="src/img/letras/a.png"><img src="src/img/letras/t.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/h.png"><img src="src/img/letras/o.png"><img src="src/img/letras/l.png"><img src="src/img/letras/a.png"></button>
+          </div>
+        </div>
+
+      <div class="pregunta45">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/c.png" alt="casa" id="img49">
+        <img src="src/img/letras/a.png" alt="casa" id="img50">
+        <img src="src/img/letras/s.png" alt="casa" id="img51">
+        <img src="src/img/letras/a.png" alt="casa" id="img52">
+        <div class="opciones45">
+          <button class="opc-correct" onclick="opc154()">Casa</button>
+          <button onclick="opc155()">Escuela</button>
+          <button onclick="opc156()">Oficina</button>
+          </div>
+        </div>
+
+      <div class="pregunta46">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Hola</p>
+        <div class="opciones46">
+          <button class="opc-correct"><img src="src/img/letras/h.png"><img src="src/img/letras/o.png"><img src="src/img/letras/l.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/c.png"><img src="src/img/letras/a.png"><img src="src/img/letras/s.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/n.png"><img src="src/img/letras/u.png"><img src="src/img/letras/b.png"><img src="src/img/letras/e.png"><</button>
+        </div>
+        </div>
+
+        <div class="pregunta47">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/a.png" alt="agua" id="img53">
+        <img src="src/img/letras/g.png" alt="agua" id="img54">
+        <img src="src/img/letras/u.png" alt="agua" id="img55">
+        <img src="src/img/letras/a.png" alt="agua" id="img56">
+        <div class="opciones47">
+          <button class="opc-correct" onclick="opc162()">Agua</button>
+          <button onclick="opc163()">Piel</button>
+          <button onclick="opc164()">Miel</button>
+          </div>
+          </div>
+
+      <div class="pregunta48">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Popo</p>
+        <div class="opciones48">
+          <button class="opc-correct"><img src="src/img/letras/p.png"><img src="src/img/letras/o.png"><img src="src/img/letras/p.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/a.png"><img src="src/img/letras/g.png"><img src="src/img/letras/u.png"><img src="src/img/letras/a.png"></button>
+          <button><img src="src/img/letras/h.png"><img src="src/img/letras/o.png"><img src="src/img/letras/l.png"><img src="src/img/letras/a.png"></button>
+          </div>
+        </div>
+
+      <div class="pregunta49">
+        <h2>¿Cual es el significado de estas señas?</h2>
+        <img src="src/img/letras/j.png" alt="jugo" id="img57">
+        <img src="src/img/letras/u.png" alt="jugo" id="img58">
+        <img src="src/img/letras/g.png" alt="jugo" id="img59">
+        <img src="src/img/letras/o.png" alt="jugo" id="img60">
+        <div class="opciones49">
+          <button class="opc-correct" onclick="opc170()">Jugo</button>
+          <button onclick="opc171()">Agua</button>
+          <button onclick="opc172()">Beso</button>
+          </div>
+          </div>
+
+      <div class="pregunta50">
+        <h2>¿Como se interpreta esta palabra?</h2>
+        <p>Beso</p>
+        <div class="opciones50">
+          <button class="opc-correct"><img src="src/img/letras/b.png"><img src="src/img/letras/e.png"><img src="src/img/letras/s.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/j.png"><img src="src/img/letras/u.png"><img src="src/img/letras/g.png"><img src="src/img/letras/o.png"></button>
+          <button><img src="src/img/letras/p.png"><img src="src/img/letras/o.png"><img src="src/img/letras/p.png"><img src="src/img/letras/o.png"></button>
+        </div>
+      </div>
+
+      </section>
+
+      <section id="nivel3">
+  <h1>Bienvenido al nivel difícil</h1>
+
+  <!-- 1 FRUTAS (6) -->
+  <div class="pregunta51">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>FRUTAS</p>
+    <div class="opciones51">
+      <button class="opc-correct">
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+      </button>
+      <button>
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+    </div>
+  </div>
+
+  <!-- 2 CASITA (6) -->
+  <div class="pregunta52">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>CASITA</p>
+    <div class="opciones52">
+      <button class="opc-correct">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/b.png" alt="b">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+      </button>
+    </div>
+  </div>
+
+  <!-- 3 AMIGOS (6) -->
+  <div class="pregunta53">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>AMIGOS</p>
+    <div class="opciones53">
+      <button class="opc-correct">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+      </button>
+    </div>
+  </div>
+
+  <!-- 4 SONRIE (6) -->
+  <div class="pregunta54">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>SONRIE</p>
+    <div class="opciones54">
+      <button class="opc-correct">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/e.png" alt="e">
+      </button>
+      <button>
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+      </button>
+      <button>
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+    </div>
+  </div>
+
+  <!-- 5 RAPIDO (6) -->
+  <div class="pregunta55">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>RAPIDO</p>
+    <div class="opciones55">
+      <button class="opc-correct">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+      <button>
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 6 JARDIN (6) -->
+  <div class="pregunta56">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>JARDIN</p>
+    <div class="opciones56">
+      <button class="opc-correct">
+        <img src="src/img/letras/j.png" alt="j">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+    </div>
+  </div>
+
+  <!-- 7 ANIMAL (6) -->
+  <div class="pregunta57">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>ANIMAL</p>
+    <div class="opciones57">
+      <button class="opc-correct">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/l.png" alt="l">
+      </button>
+      <button>
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+      </button>
+    </div>
+  </div>
+
+  <!-- 8 PINTAR (6) -->
+  <div class="pregunta58">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>PINTAR</p>
+    <div class="opciones58">
+      <button class="opc-correct">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+      </button>
+      <button>
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/b.png" alt="b">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/j.png" alt="j">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 9 CAMINO (6) -->
+  <div class="pregunta59">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>CAMINO</p>
+    <div class="opciones59">
+      <button class="opc-correct">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+      <button>
+        <img src="src/img/letras/b.png" alt="b">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 10 BAILAR (6) -->
+  <div class="pregunta60">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>BAILAR</p>
+    <div class="opciones60">
+      <button class="opc-correct">
+        <img src="src/img/letras/b.png" alt="b">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+      </button>
+      <button>
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+    </div>
+  </div>
+
+  <!-- 11 MANZANA (7) -->
+  <div class="pregunta61">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>MANZANA</p>
+    <div class="opciones61">
+      <button class="opc-correct">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+    </div>
+  </div>
+
+  <!-- 12 PLAYITA (7) -->
+  <div class="pregunta62">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>PLAYITA</p>
+    <div class="opciones62">
+      <button class="opc-correct">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/y.png" alt="y">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/h.png" alt="h">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 13 CASCADA (7) -->
+  <div class="pregunta63">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>CASCADA</p>
+    <div class="opciones63">
+      <button class="opc-correct">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/v.png" alt="v">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+      </button>
+    </div>
+  </div>
+
+  <!-- 14 VENTANA (7) -->
+  <div class="pregunta64">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>VENTANA</p>
+    <div class="opciones64">
+      <button class="opc-correct">
+        <img src="src/img/letras/v.png" alt="v">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/h.png" alt="h">
+        <img src="src/img/letras/e.png" alt="e">
+      </button>
+      <button>
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 15 ALUMNOS (7) -->
+  <div class="pregunta65">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>PERRITO</p>
+    <div class="opciones65">
+      <button class="opc-correct">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/h.png" alt="h">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 16 PELUCHE (7) -->
+  <div class="pregunta66">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>Peluche</p>
+    <div class="opciones66">
+      <button class="opc-correct">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/h.png" alt="h">
+        <img src="src/img/letras/e.png" alt="e">
+      </button>
+      <button>
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/h.png" alt="h">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 17 Tulipan (7) -->
+  <div class="pregunta67">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>Tulipan</p>
+    <div class="opciones67">
+      <button class="opc-correct">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+      </button>
+      <button>
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/y.png" alt="y">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+    <!-- 18 MARIPOSA (8) -->
+  <div class="pregunta68">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>MARIPOSA</p>
+    <div class="opciones68">
+      <button class="opc-correct">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/e.png" alt="e">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/n.png" alt="n">
+      </button>
+    </div>
+
+
+  <!-- 19 ELEFANTE (8) -->
+  <div class="pregunta69">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>ELEFANTE</p>
+    <div class="opciones69">
+      <button class="opc-correct">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/e.png" alt="e">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+      <button>
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+    </div>
+  </div>
+
+  <!-- 20 TELEFONO (8) -->
+  <div class="pregunta70">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>TELEFONO</p>
+    <div class="opciones70">
+      <button class="opc-correct">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/y.png" alt="y">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+  <!-- 21 ESTRELLA (8) -->
+  <div class="pregunta71">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>ESTRELLA</p>
+    <div class="opciones71">
+      <button class="opc-correct">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+    </div>
+  </div>
+
+  <!-- 22 HORMIGAS (8) -->
+  <div class="pregunta72">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>HORMIGAS</p>
+    <div class="opciones72">
+      <button class="opc-correct">
+        <img src="src/img/letras/h.png" alt="h">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+    </div>
+  </div>
+
+  <!-- 23 MEDICINA (8) -->
+  <div class="pregunta73">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>MEDICINA</p>
+    <div class="opciones73">
+      <button class="opc-correct">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/d.png" alt="d">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/y.png" alt="y">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/v.png" alt="v">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+    </div>
+  </div>
+
+  <!-- 24 COCINERO (8) -->
+  <div class="pregunta74">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>COCINERO</p>
+    <div class="opciones74">
+      <button class="opc-correct">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/c.png" alt="c">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/r.png" alt="r">
+        <img src="src/img/letras/o.png" alt="o">
+      </button>
+      <button>
+        <img src="src/img/letras/p.png" alt="p">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+      <button>
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/z.png" alt="z">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/n.png" alt="n">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+    </div>
+  </div>
+
+  <!-- 25 gatitos (7) -->
+  <div class="pregunta75">
+    <h2>¿Cómo se interpreta esta palabra?</h2>
+    <p>Gatitos</p>
+    <div class="opciones75">
+      <button class="opc-correct">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/o.png" alt="o">
+        <img src="src/img/letras/s.png" alt="s">
+      </button>
+      <button>
+        <img src="src/img/letras/j.png" alt="j">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/g.png" alt="g">
+        <img src="src/img/letras/u.png" alt="u">
+        <img src="src/img/letras/e.png" alt="e">
+        <img src="src/img/letras/t.png" alt="t">
+        <img src="src/img/letras/e.png" alt="e">
+      </button>
+      <button>
+        <img src="src/img/letras/f.png" alt="f">
+        <img src="src/img/letras/a.png" alt="a">
+        <img src="src/img/letras/m.png" alt="m">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/l.png" alt="l">
+        <img src="src/img/letras/i.png" alt="i">
+        <img src="src/img/letras/a.png" alt="a">
+      </button>
+    </div>
+  </div>
+
+</section>
+    </div>
+
+    <!-- ⭐ Pantalla final ⭐ -->
+<div id="pantallaFinal" class="pantalla-final" style="display:none;">
+    <h2 class="final-titulo">¡Felicidades! 🎉</h2>
+    <p class="final-texto">Has completado todos los niveles 🦖💛</p>
+
+    <div class="estrellas-final">
+        ⭐⭐⭐
+    </div>
+
+    <button id="reintentarTodo" class="btn-reintentar">Reiniciar juego</button>
+</div>
+
+    <br>
+    <button id="regresarmenu2" onclick="regresarmenu2()">Regresar al menú</button>
+  </div>
+</div>
+
+<script src="src/js/script.js"></script>
+
+  </body>
+</html>
